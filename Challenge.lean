@@ -17,38 +17,6 @@ module
 
 public import Mathlib
 
-/-!
-# Erdős Problem 1010
-
-*References:*
-- [erdosproblems.com/1010](https://www.erdosproblems.com/1010)
-- [Er62d] Erdős, P., *On a theorem of Rademacher-Turán*. Illinois J. Math. (1962), 122-127.
-- [LoSi76] Lovász, L. and Simonovits, Miklós, *On the number of complete subgraphs of a graph*.
-  (1976), 431-441.
-- [NiKh81] Nikiforov, V. S. and Khadzhiivanov, N. G., *Solution of the problem of P. Erdős on the
-  number of triangles in graphs with $n$ vertices and $[n^2/4]+l$ edges*. C. R. Acad. Bulgare
-  Sci. (1981), 969-970.
--/
-
-@[expose] public section
-
-open SimpleGraph
-
-namespace Erdos1010
-
-open scoped Classical in
-/--
-Erdős [Er62d] proved that every graph on $n$ vertices with $\lfloor n^2/4\rfloor+t$ edges contains
-at least $t\lfloor n/2\rfloor$ triangles, for all $t<cn$, for some constant $c>0$.
--/
-theorem erdos_1010.variants.erdos : ∃ c : ℝ, 0 < c ∧ ∀ n t : ℕ, t < c * n →
-    ∀ G : SimpleGraph (Fin n), G.edgeFinset.card = n ^ 2 / 4 + t →
-      t * (n / 2) ≤ (G.cliqueFinset 3).card := by
-  sorry
-
-end Erdos1010
-
-end
 
 /-!
 # Erdős Problem 1047 (Goodman Simple-Roots Counterexample)
@@ -308,63 +276,5 @@ theorem erdos_868.variants.fixed_ε :
   sorry
 
 end Erdos868
-
-end
-
-/-!
-# Erdős Problem 997
-
-*References:*
-- [erdosproblems.com/997](https://www.erdosproblems.com/997)
-- [APSSV26] B. Alexeev, M. Putterman, M. Sawhney, M. Sellke, and G. Valiant,
-  [Short proofs in combinatorics and number theory](https://arxiv.org/abs/2603.29961).
-  arXiv:2603.29961 (2026).
-- [CLLW24] J. Champagne, T. Le, Y.-R. Liu, and T. D. Wooley, Well-distribution modulo one and the
-  primes. arXiv:2406.19491 (2024).
-- [Er64b] Erdős, P., Problems and results on diophantine approximations. Compositio Math. (1964),
-  52-65.
-- [Er85e] Erdős, P., Some problems and results in number theory. Number theory and combinatorics.
-  Japan 1984 (Tokyo, Okayama and Kyoto, 1984) (1985), 65-87.
-- [Hl55] Hlawka, Edmund, Zur formalen {T}heorie der {G}leichverteilung in kompakten {G}ruppen. Rend.
-  Circ. Mat. Palermo (2) (1955), 33--47.
-- [Mo26] P. Monticone, [Lean formalisation of Erdős problem 997](https://live.lean-lang.org/#project=mathlib-v4.28.0&url=https://gist.githubusercontent.com/pitmonticone/016f2ed66b4cd1c4c4b9998095170e60/raw/b7dfc05c525ae385b5835f89f1ada721443e4305/Erdos997.lean) (2026)
--/
-
-@[expose] public section
-
-
-/-- Say a sequence is lacunary if there exists some $\lambda > 1$ such that
-$a_{n+1}/a_n > \lambda$ for all sufficiently large $n$. -/
-def IsLacunary (n : ℕ → ℕ) : Prop :=
-  ∃ c > (1 : ℝ), ∀ᶠ k in Filter.atTop, c * n k < n (k + 1)
-
-open Set
-
-namespace Erdos997
-
-/--
-Call $x_1,x_2,\ldots \in (0,1)$ well-distributed if, for every $\epsilon>0$, if $k$ is
-sufficiently large then, for all $n>0$ and intervals $I\subseteq [0,1]$,
-$\lvert \# \{ n < m\leq n+k : x_m\in I\} - \lvert I\rvert k\rvert < \epsilon k.$
-
-The notion of a well-distributed sequence was introduced by Hlawka and Petersen [Hl55].
--/
-
-def IsWellDistributed (x : ℕ → ℝ) : Prop :=
-  ∀ ε > 0, ∀ᶠ k in Filter.atTop, ∀ n : ℕ,
-  ∀ a b, 0 ≤ a → a ≤ b → b ≤ 1 →
-    letI I := Ico a b
-    let count := (Finset.Ioc n (n + k)).filter (fun m ↦ x m ∈ I)
-    abs ((count.card : ℝ) - (b - a) * k) < ε * k
-
-/--
-Erdős proved that, if $n_k$ is a lacunary sequence, then the sequence $\{ \alpha n_k\}$ is not
-well-distributed for almost all $\alpha$.
--/
-theorem erdos_997.variants.lacunary (n : ℕ → ℕ) (h : IsLacunary n) :
-    ∀ᵐ α, ¬ IsWellDistributed (fun k ↦ Int.fract (α * (n k : ℝ))) := by
-  sorry
-
-end Erdos997
 
 end

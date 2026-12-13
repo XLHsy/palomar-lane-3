@@ -13,4 +13,4 @@ roots = ["Challenge"]
 
 [[lean_lib]]
 name = "Solution"
-roots = ["Solution", "Solution.Erdos1010", "Solution.Erdos1047", "Solution.Erdos1084", "Solution.Erdos805", "Solution.Erdos856", "Solution.Erdos860Pomerance", "Solution.Erdos868", "Solution.Erdos997"]
+roots = ["Solution", "Solution.Erdos1047", "Solution.Erdos1084", "Solution.Erdos805", "Solution.Erdos856", "Solution.Erdos860Pomerance", "Solution.Erdos868"]
